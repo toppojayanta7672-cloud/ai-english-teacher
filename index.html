@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b"><title>AI English Teacher</title>
+<style>
+:root{--green:#174b35;--mint:#e8f4ed;--ink:#1c2922;--muted:#68766e;--paper:#f7faf7;--white:#fff;--line:#dce7df;--orchid:#a64ca6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:800}.tag{font-size:12px;opacity:.8}
+main{max-width:1050px;margin:26px auto;padding:0 16px}.welcome{background:linear-gradient(120deg,#e8f4ed,#f4eafa);border-radius:22px;padding:24px;margin-bottom:20px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:5px 0 10px}h2{font-size:21px;margin:0 0 12px}p{margin:7px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 4px 15px #183b2510}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}button.secondary{background:var(--mint);color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#e7eee9;color:var(--green)}.tabs button.active{background:var(--green);color:white}
+.word{font-size:24px;font-weight:800}.translation{color:var(--orchid);font-weight:700}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,select{padding:11px;border:1px solid var(--line);border-radius:10px;background:white;max-width:100%}
+.question{padding:12px;background:#f3f7f4;border-radius:12px;margin:10px 0}.answer{display:block;width:100%;text-align:left;margin:7px 0;background:#edf4ef;color:var(--ink)}
+.answer.correct{background:#d9f2df}.answer.wrong{background:#fbe2e2}.pill{display:inline-block;padding:4px 9px;background:#eee7f4;color:#75417a;border-radius:30px;font-size:12px;font-weight:700}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:17px}.welcome{padding:19px}}
+</style></head>
+<body>
+<header><div><div class="brand">🌿 AI English Teacher</div><div class="tag">Learn English step by step • Hindi explanations</div></div><span class="pill">Beginner level</span></header>
+<main>
+<section class="welcome"><span class="pill">Your daily English practice</span><h1>English seekho, confidence ke saath!</h1><p>Hindi mein samjho, English mein bolo. Roz thoda practice karo aur apni progress dekho.</p><div class="row" style="margin-top:15px"><button onclick="showTab('lesson')">Start today's lesson</button><button class="secondary" onclick="showTab('speak')">Speaking practice</button></div></section>
+<div class="grid">
+<section class="card"><p class="muted">Words learned</p><div class="word" id="learned">0</div><p class="muted">Is device par saved</p></section>
+<section class="card"><p class="muted">Daily goal</p><div class="word" id="goal">0 / 10</div><p class="muted">Aaj ke words</p></section>
+</div>
+<nav class="tabs"><button class="active" data-tab="lesson" onclick="showTab('lesson')">📘 Lesson</button><button data-tab="speak" onclick="showTab('speak')">🎙 Speaking</button><button data-tab="quiz" onclick="showTab('quiz')">🧠 Quiz</button><button data-tab="grammar" onclick="showTab('grammar')">✍ Grammar</button></nav>
+<section id="lesson" class="card panel"><h2>Today's 10 English words</h2><p class="muted">Word padho, Hindi meaning samjho, phir sentence bolo.</p><div id="wordList"></div><button class="secondary" onclick="markAll()">Mark today's words learned</button></section>
+<section id="speak" class="card panel" hidden><h2>Speaking practice</h2><p>In sentences ko zor se English mein bolo. Microphone button browser speech recognition use karta hai (agar supported ho).</p><div class="question"><b>1. Main ghar jaana chahta hoon.</b><p class="translation">I want to go home.</p></div><div class="question"><b>2. Mujhe bhook lagi hai.</b><p class="translation">I am hungry.</p></div><div class="question"><b>3. Kripya yahan aaiye.</b><p class="translation">Please come here.</p></div><div class="question"><b>4. Kya aap meri madad kar sakte hain?</b><p class="translation">Can you help me?</p></div><button onclick="listen()">🎙 Speak now</button> <button class="secondary" onclick="say('I want to improve my English every day.')">🔊 Listen to example</button><p id="speechResult" class="muted">Speech result yahan dikhega.</p><p class="muted">Note: Mic access browser permission aur device support par depend karta hai.</p></section>
+<section id="quiz" class="card panel" hidden><h2>Quick English quiz</h2><div id="quizBox"></div><p id="quizScore" class="translation"></p></section>
+<section id="grammar" class="card panel" hidden><h2>Grammar made simple</h2><div class="question"><b>Am / Is / Are</b><p>I am happy. = Main khush hoon.</p><p>He is busy. = Woh busy hai.</p><p>They are ready. = Woh taiyaar hain.</p></div><div class="question"><b>Want to + verb</b><p>I want to learn. = Main seekhna chahta hoon.</p><p>I want to drink water. = Main paani peena chahta hoon.</p></div><div class="question"><b>Polite request</b><p>Please + verb: Please sit down. = Kripya baithiye.</p></div></section>
+</main><footer>AI English Teacher • Learning content works offline after opening. Progress is saved on this device.</footer>
+<script>
+const words=[["Improve","sudhaar karna","I want to improve my English."],["Practice","abhyaas karna","I practice every day."],["Confident","aatmavishvaasi","I feel confident."],["Understand","samajhna","I understand you."],["Remember","yaad rakhna","Please remember this."],["Careful","savdhaan","Be careful."],["Comfortable","aaramdayak","I feel comfortable."],["Explain","samjhana","Please explain again."],["Usually","aam taur par","I usually wake up early."],["Opportunity","mauka","This is a good opportunity."]];
+const today=new Date().toISOString().slice(0,10);
+function getLearned(){try{return JSON.parse(localStorage.getItem("aet-"+today)||"[]")}catch(e){return []}}
+function updateStats(){document.getElementById("learned").textContent=Object.keys(localStorage).filter(k=>k.startsWith("aet-")).reduce((n,k)=>{try{return n+JSON.parse(localStorage[k]).length}catch(e){return n}},0);document.getElementById("goal").textContent=getLearned().length+" / 10"}
+function renderWords(){let done=getLearned();document.getElementById("wordList").innerHTML=words.map((w,i)=>`<div class="question"><div class="row" style="justify-content:space-between"><span class="word">${i+1}. ${w[0]}</span><span class="translation">${w[1]}</span></div><p>${w[2]}</p><button class="secondary" onclick="mark(${i})">${done.includes(i)?"✓ Learned":"Mark learned"}</button></div>`).join("")}
+function mark(i){let a=getLearned();if(!a.includes(i))a.push(i);localStorage.setItem("aet-"+today,JSON.stringify(a));renderWords();updateStats()}
+function markAll(){localStorage.setItem("aet-"+today,JSON.stringify(words.map((_,i)=>i)));renderWords();updateStats()}
+function showTab(t){document.querySelectorAll(".panel").forEach(x=>x.hidden=x.id!==t);document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===t))}
+function say(t){if(!("speechSynthesis"in window)){alert("Audio speech is not supported in this browser.");return}let u=new SpeechSynthesisUtterance(t);u.lang="en-IN";speechSynthesis.speak(u)}
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById("speechResult").textContent="Is browser mein speech recognition supported nahi hai. Sentence ko zor se practice karo.";return}let r=new SR();r.lang="en-IN";r.onresult=e=>document.getElementById("speechResult").textContent="You said: "+e.results[0][0].transcript;r.onerror=()=>document.getElementById("speechResult").textContent="Mic permission check karo ya dobara try karo.";r.start()}
+const qs=[["'Mujhe bhook lagi hai' ka English kya hai?",["I am hungry.","I hungry am.","I have hungry."],0],["'Samajhna' ka English word?",["Remember","Understand","Explain"],1],["Sahi sentence chuno:",["He are busy.","He am busy.","He is busy."],2],["'Main roz practice karta hoon'?",["I practice every day.","I every day practiceing.","I am practice daily."],0],["'Kripya yahan aaiye'?",["Please go there.","Please come here.","Please sit here."],1]];
+let qi=0,score=0;function renderQuiz(){let q=qs[qi];document.getElementById("quizBox").innerHTML=`<p class="muted">Question ${qi+1} of ${qs.length}</p><div class="question"><b>${q[0]}</b></div>`+q[1].map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join("")}
+function answer(i){let q=qs[qi];if(i===q[2])score++;qi++;if(qi<qs.length)renderQuiz();else{document.getElementById("quizBox").innerHTML=`<h3>Quiz complete!</h3><p>You scored ${score} / ${qs.length}</p><button onclick="qi=0;score=0;renderQuiz();document.getElementById('quizScore').textContent=''">Try again</button>`;document.getElementById("quizScore").textContent=score>=4?"Bahut badhiya! Keep practising.":"Good effort! Lesson revise karke phir try karo."}}
+renderWords();updateStats();renderQuiz();
+</script></body></html>
